@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Forge Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar no-print">
+    <div class="brand"><span class="logo">◆</span> Invoice<b>Forge</b></div>
+    <nav>
+      <button data-view="dashboard" class="nav active">📊 Dashboard</button>
+      <button data-view="invoices" class="nav">🧾 Invoices</button>
+      <button data-view="builder" class="nav" id="nav-new">＋ New invoice</button>
+    </nav>
+    <p class="foot">Data saved on your server in <code>data/db.json</code></p>
+  </aside>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view active">
+      <header class="page-head"><h1>Dashboard</h1><button class="btn primary" data-go="builder">＋ New invoice</button></header>
+      <div id="kpis" class="kpis"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Status breakdown</h3><div id="status-bars"></div></div>
+        <div class="panel"><h3>Top clients</h3><ol id="top-clients" class="clients"></ol></div>
+      </div>
+    </section>
+
+    <!-- Invoice list -->
+    <section id="view-invoices" class="view">
+      <header class="page-head">
+        <h1>Invoices</h1>
+        <div class="filters">
+          <input id="search" placeholder="Search number or client…" />
+          <select id="filter-status"><option value="">All statuses</option><option>draft</option><option>sent</option><option>partial</option><option>paid</option><option>overdue</option><option>void</option></select>
+        </div>
+      </header>
+      <div class="panel flush"><table class="list"><thead><tr><th>Number</th><th>Client</th><th>Issued</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th></tr></thead><tbody id="invoice-rows"></tbody></table></div>
+    </section>
+
+    <!-- Builder -->
+    <section id="view-builder" class="view">
+      <header class="page-head no-print"><h1 id="builder-title">New invoice</h1>
+        <div class="filters"><button class="btn" id="btn-save-draft">Save draft</button><button class="btn primary" id="btn-save-send">Save &amp; mark sent</button></div>
+      </header>
+      <div class="builder">
+        <form id="form" class="panel no-print" autocomplete="off">
+          <h3>From</h3>
+          <div class="row2"><input name="issuerName" placeholder="Your business" value="Raximjon Studio" /><input name="issuerEmail" placeholder="you@studio.uz" /></div>
+          <h3>Bill to</h3>
+          <div class="row2"><input name="clientName" placeholder="Client name *" required /><input name="clientEmail" placeholder="client@email.com" /></div>
+          <input name="clientAddress" placeholder="Client address" />
+          <h3>Details</h3>
+          <div class="row3">
+            <label>Currency<select name="currency"><option>UZS</option><option>USD</option><option>EUR</option></select></label>
+            <label>Issue date<input type="date" name="issueDate" /></label>
+            <label>Due date<input type="date" name="dueDate" /></label>
+          </div>
+          <h3>Items</h3>
+          <div id="items"></div>
+          <button type="button" class="btn ghost" id="btn-add-item">＋ Add line</button>
+          <h3>Discount</h3>
+          <div class="row2"><select name="discountType"><option value="">None</option><option value="percent">Percent %</option><option value="fixed">Fixed amount</option></select><input type="number" step="any" min="0" name="discountValue" placeholder="0" /></div>
+          <h3>Notes</h3>
+          <textarea name="notes" rows="2" placeholder="Payment terms, bank details…"></textarea>
+          <div id="errors" class="errors"></div>
+        </form>
+
+        <div class="paper-wrap">
+          <article id="paper" class="paper"></article>
+          <div class="paper-actions no-print" id="paper-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

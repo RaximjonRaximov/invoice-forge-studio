@@ -1,0 +1,12 @@
+{
+  "name": "invoice-forge-studio",
+  "version": "1.0.0",
+  "description": "Invoice & client billing micro-SaaS with live builder, multi-currency, tax engine and Express REST API",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "keywords": ["invoice", "billing", "micro-saas", "express", "uzs"],
+  "author": "Raximjon Raximov",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}
